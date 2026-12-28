@@ -1,0 +1,43 @@
+# Made by `ecstasy mod index` from the folder mods. Do not edit.
+[bodyguard]
+name = Bodyguard
+version = 1.0
+author = Bizzero
+about = L2 + R2 + down calls somebody with a gun who comes along. Two at most.
+file = d1b33c5b129d63faaa460ad0d93ed0134ce1fff830a80bb7b5bf02f69ee8a0d2 1390 main.lua
+file = 450005f9582d10217644a74419bc285c36adb1123fa7d746042bcf071594eeee 127 mod.ini
+[car-delivery]
+name = Car delivery
+version = 1.0
+author = Bizzero
+about = L2 + R2 + right puts a car in front of you, each time another one.
+file = e410a0e2c6842db55f923502d781b3f8246d0ee94eebfe999a92f6638003e9a2 882 main.lua
+file = d8b202692237a51e26f993edf31003b885e54d8b7d239532fb667f1c03b6d664 126 mod.ini
+[coordinates]
+name = Coordinates
+version = 1.0
+author = Bizzero
+about = Shows where you are and which way you look, for making mods. L2 + R2 + up also writes it into the log.
+file = d24be451af6bc1862c4ae6c3c9b0a43c4a2c448ae32fcccdb64386779d3ccb5d 535 main.lua
+file = 0a9032fe24c75591c38a490033986aed8bcfb98675c0c67d68be23b925686957 161 mod.ini
+[fast-infernus]
+name = Fast Infernus
+version = 1.0
+author = Bizzero
+about = The Infernus gets a stronger engine, a higher top speed and a name to go with it.
+file = 6c72d7cd5568176f832e7b283087d57841d6227ec2e499483b2e4f94c99bc2c4 469 data.lua
+file = faa6adebcfea1d0800af30749daa2077b900637db96d082cf72013a28e07f3f9 142 mod.ini
+[parcel-run]
+name = Parcel run
+version = 1.0
+author = Bizzero
+about = A side job: L2 + R2 + left starts it. Three parcels, each to another street, against the clock.
+file = 2151b3da9f9995058ea9b540890238820087cf3019ad15512f912db177e9f5c4 1630 main.lua
+file = 7f70123d13902828ffbe24bfb2a68c16dbd9a619e7abdf57cbf82bddda0aa7d0 153 mod.ini
+[speedometer]
+name = Speedometer
+version = 1.0
+author = Bizzero
+about = The speed of what you drive, in km/h.
+file = e327a0e837b62424a806fa9b16612b5266390a1ddf931a8e60fb2076cff29c00 413 main.lua
+file = 943ace537162b192d1a51bd139681d484a96152c86fd77c923fb9e7c01f739bf 96 mod.ini

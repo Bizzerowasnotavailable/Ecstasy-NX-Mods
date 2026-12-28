@@ -1,0 +1,805 @@
+0003 shake_cam(int)
+0053 create_player(int, float, float, float) -> int
+0054 get_player_coordinates(int) -> float, float, float
+0055 set_player_coordinates(int, float, float, float)
+0056 is_player_in_area_2d(int, float, float, float, float, int) -> yes/no
+0057 is_player_in_area_3d(int, float, float, float, float, float, float, int) -> yes/no
+0098 generate_random_float() -> float
+0099 generate_random_int() -> int
+009A create_char(int, int, float, float, float) -> int
+009B delete_char(int)
+009C char_wander_dir(int, int)
+009E char_follow_path(int, float, float, float, float, int)
+009F char_set_idle(int)
+00A0 get_char_coordinates(int) -> float, float, float
+00A1 set_char_coordinates(int, float, float, float)
+00A3 is_char_in_area_2d(int, float, float, float, float, int) -> yes/no
+00A4 is_char_in_area_3d(int, float, float, float, float, float, float, int) -> yes/no
+00A5 create_car(int, float, float, float) -> int
+00A6 delete_car(int)
+00A7 car_goto_coordinates(int, float, float, float)
+00A8 car_wander_randomly(int)
+00A9 car_set_idle(int)
+00AA get_car_coordinates(int) -> float, float, float
+00AB set_car_coordinates(int, float, float, float)
+00AD set_car_cruise_speed(int, float)
+00AE set_car_driving_style(int, int)
+00AF set_car_mission(int, int)
+00B0 is_car_in_area_2d(int, float, float, float, float, int) -> yes/no
+00B1 is_car_in_area_3d(int, float, float, float, float, float, float, int) -> yes/no
+00BA print_big(text, int, int)
+00BB print(text, int, int)
+00BC print_now(text, int, int)
+00BE clear_prints()
+00BF get_time_of_day() -> int, int
+00C0 set_time_of_day(int, int)
+00C1 get_minutes_to_time_of_day(int, int) -> int
+00C2 is_point_on_screen(float, float, float, float) -> yes/no
+00C3 debug_on()
+00C4 debug_off()
+00D9 store_car_char_is_in(int) -> int
+00DA store_car_player_is_in(int) -> int
+00DB is_char_in_car(int, int) -> yes/no
+00DC is_player_in_car(int, int) -> yes/no
+00DD is_char_in_model(int, int) -> yes/no
+00DE is_player_in_model(int, int) -> yes/no
+00DF is_char_in_any_car(int) -> yes/no
+00E0 is_player_in_any_car(int) -> yes/no
+00E1 is_button_pressed(int, int) -> yes/no
+00E3 locate_player_any_means_2d(int, float, float, float, float, int) -> yes/no
+00E4 locate_player_on_foot_2d(int, float, float, float, float, int) -> yes/no
+00E5 locate_player_in_car_2d(int, float, float, float, float, int) -> yes/no
+00E6 locate_stopped_player_any_means_2d(int, float, float, float, float, int) -> yes/no
+00E7 locate_stopped_player_on_foot_2d(int, float, float, float, float, int) -> yes/no
+00E8 locate_stopped_player_in_car_2d(int, float, float, float, float, int) -> yes/no
+00E9 locate_player_any_means_char_2d(int, int, float, float, int) -> yes/no
+00EA locate_player_on_foot_char_2d(int, int, float, float, int) -> yes/no
+00EB locate_player_in_car_char_2d(int, int, float, float, int) -> yes/no
+00EC locate_char_any_means_2d(int, float, float, float, float, int) -> yes/no
+00ED locate_char_on_foot_2d(int, float, float, float, float, int) -> yes/no
+00EE locate_char_in_car_2d(int, float, float, float, float, int) -> yes/no
+00EF locate_stopped_char_any_means_2d(int, float, float, float, float, int) -> yes/no
+00F0 locate_stopped_char_on_foot_2d(int, float, float, float, float, int) -> yes/no
+00F1 locate_stopped_char_in_car_2d(int, float, float, float, float, int) -> yes/no
+00F2 locate_char_any_means_char_2d(int, int, float, float, int) -> yes/no
+00F3 locate_char_on_foot_char_2d(int, int, float, float, int) -> yes/no
+00F4 locate_char_in_car_char_2d(int, int, float, float, int) -> yes/no
+00F5 locate_player_any_means_3d(int, float, float, float, float, float, float, int) -> yes/no
+00F6 locate_player_on_foot_3d(int, float, float, float, float, float, float, int) -> yes/no
+00F7 locate_player_in_car_3d(int, float, float, float, float, float, float, int) -> yes/no
+00F8 locate_stopped_player_any_means_3d(int, float, float, float, float, float, float, int) -> yes/no
+00F9 locate_stopped_player_on_foot_3d(int, float, float, float, float, float, float, int) -> yes/no
+00FA locate_stopped_player_in_car_3d(int, float, float, float, float, float, float, int) -> yes/no
+00FB locate_player_any_means_char_3d(int, int, float, float, float, int) -> yes/no
+00FC locate_player_on_foot_char_3d(int, int, float, float, float, int) -> yes/no
+00FD locate_player_in_car_char_3d(int, int, float, float, float, int) -> yes/no
+00FE locate_char_any_means_3d(int, float, float, float, float, float, float, int) -> yes/no
+00FF locate_char_on_foot_3d(int, float, float, float, float, float, float, int) -> yes/no
+0100 locate_char_in_car_3d(int, float, float, float, float, float, float, int) -> yes/no
+0101 locate_stopped_char_any_means_3d(int, float, float, float, float, float, float, int) -> yes/no
+0102 locate_stopped_char_on_foot_3d(int, float, float, float, float, float, float, int) -> yes/no
+0103 locate_stopped_char_in_car_3d(int, float, float, float, float, float, float, int) -> yes/no
+0104 locate_char_any_means_char_3d(int, int, float, float, float, int) -> yes/no
+0105 locate_char_on_foot_char_3d(int, int, float, float, float, int) -> yes/no
+0106 locate_char_in_car_char_3d(int, int, float, float, float, int) -> yes/no
+0107 create_object(int, float, float, float) -> int
+0108 delete_object(int)
+0109 add_score(int, int)
+010A is_score_greater(int, int) -> yes/no
+010B store_score(int) -> int
+010C give_remote_controlled_car_to_player(int, float, float, float, float)
+010D alter_wanted_level(int, int)
+010E alter_wanted_level_no_drop(int, int)
+010F is_wanted_level_greater(int, int) -> yes/no
+0110 clear_wanted_level(int)
+0111 set_deatharrest_state(int)
+0112 has_deatharrest_been_executed() -> yes/no
+0114 add_ammo_to_char(int, int, int)
+0117 is_player_dead(int) -> yes/no
+0118 is_char_dead(int) -> yes/no
+0119 is_car_dead(int) -> yes/no
+011A set_char_threat_search(int, int)
+011C set_char_obj_no_obj(int)
+0121 is_player_in_zone(int, text) -> yes/no
+0122 is_player_pressing_horn(int) -> yes/no
+0123 has_char_spotted_player(int, int) -> yes/no
+0126 is_char_objective_passed(int) -> yes/no
+0129 create_char_inside_car(int, int, int) -> int
+012A warp_player_from_car_to_coord(int, float, float, float)
+0137 is_car_model(int, int) -> yes/no
+014B create_car_generator(float, float, float, float, int, int, int, int, int, int, int, int) -> int
+014C switch_car_generator(int, int)
+0152 set_zone_car_info(text, int, int, int, int, int, int, int, int, int, int, int, int)
+0154 is_char_in_zone(int, text) -> yes/no
+0157 point_camera_at_player(int, int, int)
+0158 point_camera_at_car(int, int, int)
+0159 point_camera_at_char(int, int, int)
+015A restore_camera()
+015C set_zone_ped_info(text, int, int, int, int, int, int, int, int, int, int, int, int)
+015D set_time_scale(float)
+015F set_fixed_camera_position(float, float, float, float, float, float)
+0160 point_camera_at_point(float, float, float, int)
+0161 add_blip_for_car_old(int, int, int) -> int
+0162 add_blip_for_char_old(int, int, int) -> int
+0164 remove_blip(int)
+0165 change_blip_colour(int, int)
+0166 dim_blip(int, int)
+0167 add_blip_for_coord_old(float, float, float, int, int) -> int
+0168 change_blip_scale(int, int)
+0169 set_fading_colour(int, int, int)
+016A do_fade(int, int)
+016B get_fading_status() -> yes/no
+016C add_hospital_restart(float, float, float, float)
+016D add_police_restart(float, float, float, float)
+016E override_next_restart(float, float, float, float)
+0170 get_player_heading(int) -> float
+0171 set_player_heading(int, float)
+0172 get_char_heading(int) -> float
+0173 set_char_heading(int, float)
+0174 get_car_heading(int) -> float
+0175 set_car_heading(int, float)
+0176 get_object_heading(int) -> float
+0177 set_object_heading(int, float)
+017A set_player_ammo(int, int, int)
+0183 is_player_health_greater(int, int) -> yes/no
+0184 is_char_health_greater(int, int) -> yes/no
+0185 is_car_health_greater(int, int) -> yes/no
+0186 add_blip_for_car(int) -> int
+0187 add_blip_for_char(int) -> int
+0188 add_blip_for_object(int) -> int
+0189 add_blip_for_contact_point(float, float, float) -> int
+018A add_blip_for_coord(float, float, float) -> int
+018B change_blip_display(int, int)
+018C add_one_off_sound(float, float, float, int)
+018D add_continuous_sound(float, float, float, int) -> int
+018E remove_sound(int)
+018F is_car_stuck_on_roof(int) -> yes/no
+0190 add_upsidedown_car_check(int)
+0191 remove_upsidedown_car_check(int)
+0192 set_char_obj_wait_on_foot(int)
+0193 set_char_obj_flee_on_foot_till_safe(int)
+0194 set_char_obj_guard_spot(int, float, float, float)
+0197 is_player_in_area_on_foot_2d(int, float, float, float, float, int) -> yes/no
+0198 is_player_in_area_in_car_2d(int, float, float, float, float, int) -> yes/no
+0199 is_player_stopped_in_area_2d(int, float, float, float, float, int) -> yes/no
+019A is_player_stopped_in_area_on_foot_2d(int, float, float, float, float, int) -> yes/no
+019B is_player_stopped_in_area_in_car_2d(int, float, float, float, float, int) -> yes/no
+019C is_player_in_area_on_foot_3d(int, float, float, float, float, float, float, int) -> yes/no
+019D is_player_in_area_in_car_3d(int, float, float, float, float, float, float, int) -> yes/no
+019E is_player_stopped_in_area_3d(int, float, float, float, float, float, float, int) -> yes/no
+019F is_player_stopped_in_area_on_foot_3d(int, float, float, float, float, float, float, int) -> yes/no
+01A0 is_player_stopped_in_area_in_car_3d(int, float, float, float, float, float, float, int) -> yes/no
+01A1 is_char_in_area_on_foot_2d(int, float, float, float, float, int) -> yes/no
+01A2 is_char_in_area_in_car_2d(int, float, float, float, float, int) -> yes/no
+01A3 is_char_stopped_in_area_2d(int, float, float, float, float, int) -> yes/no
+01A4 is_char_stopped_in_area_on_foot_2d(int, float, float, float, float, int) -> yes/no
+01A5 is_char_stopped_in_area_in_car_2d(int, float, float, float, float, int) -> yes/no
+01A6 is_char_in_area_on_foot_3d(int, float, float, float, float, float, float, int) -> yes/no
+01A7 is_char_in_area_in_car_3d(int, float, float, float, float, float, float, int) -> yes/no
+01A8 is_char_stopped_in_area_3d(int, float, float, float, float, float, float, int) -> yes/no
+01A9 is_char_stopped_in_area_on_foot_3d(int, float, float, float, float, float, float, int) -> yes/no
+01AA is_char_stopped_in_area_in_car_3d(int, float, float, float, float, float, float, int) -> yes/no
+01AB is_car_stopped_in_area_2d(int, float, float, float, float, int) -> yes/no
+01AC is_car_stopped_in_area_3d(int, float, float, float, float, float, float, int) -> yes/no
+01AD locate_car_2d(int, float, float, float, float, int) -> yes/no
+01AE locate_stopped_car_2d(int, float, float, float, float, int) -> yes/no
+01AF locate_car_3d(int, float, float, float, float, float, float, int) -> yes/no
+01B0 locate_stopped_car_3d(int, float, float, float, float, float, float, int) -> yes/no
+01B1 give_weapon_to_player(int, int, int)
+01B2 give_weapon_to_char(int, int, int)
+01B4 set_player_control(int, int)
+01B5 force_weather(int)
+01B6 force_weather_now(int)
+01B7 release_weather()
+01B8 set_current_player_weapon(int, int)
+01B9 set_current_char_weapon(int, int)
+01BB get_object_coordinates(int) -> float, float, float
+01BC set_object_coordinates(int, float, float, float)
+01BD get_game_timer() -> int
+01BE turn_char_to_face_coord(int, float, float, float)
+01C0 store_wanted_level(int) -> int
+01C1 is_car_stopped(int) -> yes/no
+01C2 mark_char_as_no_longer_needed(int)
+01C3 mark_car_as_no_longer_needed(int)
+01C4 mark_object_as_no_longer_needed(int)
+01C5 dont_remove_char(int)
+01C7 dont_remove_object(int)
+01C8 create_char_as_passenger(int, int, int, int) -> int
+01C9 set_char_obj_kill_char_on_foot(int, int)
+01CA set_char_obj_kill_player_on_foot(int, int)
+01CB set_char_obj_kill_char_any_means(int, int)
+01CC set_char_obj_kill_player_any_means(int, int)
+01CE set_char_obj_flee_player_on_foot_till_safe(int, int)
+01CF set_char_obj_flee_char_on_foot_always(int, int)
+01D0 set_char_obj_flee_player_on_foot_always(int, int)
+01D1 set_char_obj_goto_char_on_foot(int, int)
+01D2 set_char_obj_goto_player_on_foot(int, int)
+01D3 set_char_obj_leave_car(int, int)
+01D4 set_char_obj_enter_car_as_passenger(int, int)
+01D5 set_char_obj_enter_car_as_driver(int, int)
+01D8 set_char_obj_destroy_object(int, int)
+01D9 set_char_obj_destroy_car(int, int)
+01DE set_char_as_leader(int, int)
+01DF set_player_as_leader(int, int)
+01E0 leave_group(int)
+01E1 set_char_obj_follow_route(int, int, int)
+01E2 add_route_point(int, float, float, float)
+01E3 print_with_number_big(text, int, int, int)
+01E4 print_with_number(text, int, int, int)
+01E5 print_with_number_now(text, int, int, int)
+01E7 switch_roads_on(float, float, float, float, float, float)
+01E8 switch_roads_off(float, float, float, float, float, float)
+01E9 get_number_of_passengers(int) -> int
+01EA get_maximum_number_of_passengers(int) -> int
+01EB set_car_density_multiplier(float)
+01EC set_car_heavy(int, int)
+01ED clear_char_threat_search(int)
+01F0 set_max_wanted_level(int)
+01F3 is_car_in_air_proper(int) -> yes/no
+01F4 is_car_upsidedown(int) -> yes/no
+01F5 get_player_char(int) -> int
+01F6 cancel_override_restart()
+01F7 set_police_ignore_player(int, int)
+01F9 start_kill_frenzy(text, int, int, int, int, int, int, int, int)
+01FA read_kill_frenzy_status() -> int
+01FB sqrt(float) -> float
+01FC locate_player_any_means_car_2d(int, int, float, float, int) -> yes/no
+01FD locate_player_on_foot_car_2d(int, int, float, float, int) -> yes/no
+01FE locate_player_in_car_car_2d(int, int, float, float, int) -> yes/no
+01FF locate_player_any_means_car_3d(int, int, float, float, float, int) -> yes/no
+0200 locate_player_on_foot_car_3d(int, int, float, float, float, int) -> yes/no
+0201 locate_player_in_car_car_3d(int, int, float, float, float, int) -> yes/no
+0202 locate_char_any_means_car_2d(int, int, float, float, int) -> yes/no
+0203 locate_char_on_foot_car_2d(int, int, float, float, int) -> yes/no
+0204 locate_char_in_car_car_2d(int, int, float, float, int) -> yes/no
+0205 locate_char_any_means_car_3d(int, int, float, float, float, int) -> yes/no
+0206 locate_char_on_foot_car_3d(int, int, float, float, float, int) -> yes/no
+0207 locate_char_in_car_car_3d(int, int, float, float, float, int) -> yes/no
+0208 generate_random_float_in_range(float, float) -> float
+0209 generate_random_int_in_range(int, int) -> int
+020A lock_car_doors(int, int)
+020B explode_car(int)
+020C add_explosion(float, float, float, int)
+020D is_car_upright(int) -> yes/no
+020E turn_char_to_face_char(int, int)
+020F turn_char_to_face_player(int, int)
+0210 turn_player_to_face_char(int, int)
+0211 set_char_obj_goto_coord_on_foot(int, float, float)
+0213 create_pickup(int, int, float, float, float) -> int
+0214 has_pickup_been_collected(int) -> yes/no
+0215 remove_pickup(int)
+0216 set_taxi_lights(int, int)
+0217 print_big_q(text, int, int)
+0219 set_garage(float, float, float, float, float, float, float, float, int) -> int
+021B set_target_car_for_mission_garage(int, int)
+021C is_car_in_mission_garage(int) -> yes/no
+0221 apply_brakes_to_players_car(int, int)
+0222 set_player_health(int, int)
+0223 set_char_health(int, int)
+0224 set_car_health(int, int)
+0225 get_player_health(int) -> int
+0226 get_char_health(int) -> int
+0227 get_car_health(int) -> int
+0229 change_car_colour(int, int, int)
+022A switch_ped_roads_on(float, float, float, float, float, float)
+022B switch_ped_roads_off(float, float, float, float, float, float)
+022C char_look_at_char_always(int, int)
+022D char_look_at_player_always(int, int)
+022E player_look_at_char_always(int, int)
+022F stop_char_looking(int)
+0230 stop_player_looking(int)
+0235 set_gang_ped_models(int, int, int)
+0236 set_gang_car_model(int, int)
+0237 set_gang_weapons(int, int, int)
+0239 set_char_obj_run_to_coord(int, float, float)
+023C load_special_character(int, text)
+023D has_special_character_loaded(int) -> yes/no
+0241 is_player_in_remote_mode(int) -> yes/no
+0243 set_char_personality(int, int)
+0244 set_cutscene_offset(float, float, float)
+0245 set_anim_group_for_char(int, int)
+0247 request_model(int)
+0248 has_model_loaded(int) -> yes/no
+0249 mark_model_as_no_longer_needed(int)
+024A grab_phone(float, float) -> int
+024E turn_phone_off(int)
+024F draw_corona(float, float, float, float, int, int, int, int, int)
+0253 store_clock()
+0254 restore_clock()
+0256 is_player_playing(int) -> yes/no
+0291 set_char_heed_threats(int, int)
+0293 get_controller_mode() -> int
+0294 set_can_respray_car(int, int)
+0296 unload_special_character(int)
+0297 reset_num_of_models_killed_by_player()
+0298 get_num_of_models_killed_by_player(int) -> int
+029B create_object_no_offset(int, float, float, float) -> int
+029F is_player_stopped(int) -> yes/no
+02A3 switch_widescreen(int)
+02A7 add_sprite_blip_for_contact_point(float, float, float, int) -> int
+02A8 add_sprite_blip_for_coord(float, float, float, int) -> int
+02A9 set_char_only_damaged_by_player(int, int)
+02AA set_car_only_damaged_by_player(int, int)
+02AB set_char_proofs(int, int, int, int, int, int)
+02AC set_car_proofs(int, int, int, int, int, int)
+02AD is_player_in_angled_area_2d(int, float, float, float, float, float, int) -> yes/no
+02AE is_player_in_angled_area_on_foot_2d(int, float, float, float, float, float, int) -> yes/no
+02AF is_player_in_angled_area_in_car_2d(int, float, float, float, float, float, int) -> yes/no
+02B0 is_player_stopped_in_angled_area_2d(int, float, float, float, float, float, int) -> yes/no
+02B1 is_player_stopped_in_angled_area_on_foot_2d(int, float, float, float, float, float, int) -> yes/no
+02B2 is_player_stopped_in_angled_area_in_car_2d(int, float, float, float, float, float, int) -> yes/no
+02B3 is_player_in_angled_area_3d(int, float, float, float, float, float, float, float, int) -> yes/no
+02B4 is_player_in_angled_area_on_foot_3d(int, float, float, float, float, float, float, float, int) -> yes/no
+02B5 is_player_in_angled_area_in_car_3d(int, float, float, float, float, float, float, float, int) -> yes/no
+02B6 is_player_stopped_in_angled_area_3d(int, float, float, float, float, float, float, float, int) -> yes/no
+02B7 is_player_stopped_in_angled_area_on_foot_3d(int, float, float, float, float, float, float, float, int) -> yes/no
+02B8 is_player_stopped_in_angled_area_in_car_3d(int, float, float, float, float, float, float, float, int) -> yes/no
+02BF is_car_in_water(int) -> yes/no
+02C0 get_closest_char_node(float, float, float) -> float, float, float
+02C1 get_closest_car_node(float, float, float) -> float, float, float
+02C2 car_goto_coordinates_accurate(int, float, float, float)
+02CA is_car_on_screen(int) -> yes/no
+02CB is_char_on_screen(int) -> yes/no
+02CC is_object_on_screen(int) -> yes/no
+02CE get_ground_z_for_3d_coord(float, float, float) -> float
+02CF start_script_fire(float, float, float) -> int
+02D0 is_script_fire_extinguished(int) -> yes/no
+02D1 remove_script_fire(int)
+02D3 boat_goto_coords(int, float, float, float)
+02D4 boat_stop(int)
+02D5 is_player_shooting_in_area(int, float, float, float, float, int) -> yes/no
+02D7 is_current_player_weapon(int, int) -> yes/no
+02D8 is_current_char_weapon(int, int) -> yes/no
+02DB set_boat_cruise_speed(int, float)
+02DD get_random_char_in_zone(text, int, int, int) -> int
+02DE is_player_in_taxi(int) -> yes/no
+02DF is_player_shooting(int) -> yes/no
+02E0 is_char_shooting(int) -> yes/no
+02E1 create_money_pickup(float, float, float, int) -> int
+02E2 set_char_accuracy(int, int)
+02E3 get_car_speed(int) -> float
+02E4 load_cutscene(text)
+02E5 create_cutscene_object(int) -> int
+02E6 set_cutscene_anim(int, text)
+02E7 start_cutscene()
+02E8 get_cutscene_time() -> int
+02E9 has_cutscene_finished() -> yes/no
+02EA clear_cutscene()
+02EB restore_camera_jumpcut()
+02EC create_collectable1(float, float, float)
+02ED set_collectable1_total(int)
+02F2 is_char_model(int, int) -> yes/no
+02F3 load_special_model(int, text)
+02F6 sin(float) -> float
+02F7 cos(float) -> float
+02F8 get_car_forward_x(int) -> float
+02F9 get_car_forward_y(int) -> float
+02FA change_garage_type(int, int)
+02FD print_with_2_numbers_now(text, int, int, int, int)
+02FF print_with_3_numbers(text, int, int, int, int, int)
+0302 print_with_4_numbers(text, int, int, int, int, int, int)
+0308 print_with_6_numbers(text, int, int, int, int, int, int, int, int)
+030C player_made_progress(int)
+030D set_progress_total(int)
+030E register_jump_distance(float)
+030F register_jump_height(float)
+0310 register_jump_flips(int)
+0311 register_jump_spins(int)
+0312 register_jump_stunt(int)
+0313 register_unique_jump_found()
+0314 set_unique_jumps_total(int)
+0315 register_passenger_dropped_off_taxi()
+0316 register_money_made_taxi(int)
+0317 register_mission_given()
+0318 register_mission_passed(text)
+0319 set_char_running(int, int)
+031A remove_all_script_fires()
+031D has_char_been_damaged_by_weapon(int, int) -> yes/no
+031E has_car_been_damaged_by_weapon(int, int) -> yes/no
+031F is_char_in_chars_group(int, int) -> yes/no
+0320 is_char_in_players_group(int, int) -> yes/no
+0321 explode_char_head(int)
+0322 explode_player_head(int)
+0323 anchor_boat(int, int)
+0324 set_zone_group(text, int, int)
+0325 start_car_fire(int) -> int
+0326 start_char_fire(int) -> int
+0327 get_random_car_of_type_in_area(float, float, float, float, int) -> int
+0329 has_respray_happened(int) -> yes/no
+032A set_camera_zoom(int)
+032B create_pickup_with_ammo(int, int, int, float, float, float) -> int
+032C set_car_ram_car(int, int)
+0330 set_player_never_gets_tired(int, int)
+0331 set_player_fast_reload(int, int)
+0332 set_char_bleeding(int, int)
+0335 set_free_resprays(int)
+0336 set_player_visible(int, int)
+0337 set_char_visible(int, int)
+0339 is_area_occupied(float, float, float, float, float, float, int, int, int, int, int) -> yes/no
+033E display_text(float, float, text)
+033F set_text_scale(float, float)
+0340 set_text_colour(int, int, int, int)
+0341 set_text_justify(int)
+0342 set_text_centre(int)
+0343 set_text_wrapx(float)
+0345 set_text_background(int)
+0348 set_text_proportional(int)
+034D rotate_object(int, float, float, int) -> yes/no
+034E slide_object(int, float, float, float, float, float, float, int) -> yes/no
+034F remove_char_elegantly(int)
+0350 set_char_stay_in_same_place(int, int)
+0352 undress_char(int, text)
+0353 dress_char(int)
+035C place_object_relative_to_car(int, int, float, float, float)
+035D make_object_targettable(int)
+035E add_armour_to_player(int, int)
+035F add_armour_to_char(int, int)
+0360 open_garage(int)
+0361 close_garage(int)
+0362 warp_char_from_car_to_coord(int, float, float, float)
+0363 set_visibility_of_closest_object_of_type(float, float, float, float, int, int)
+0365 set_char_obj_hail_taxi(int)
+0366 has_object_been_damaged(int) -> yes/no
+0369 warp_player_into_car(int, int)
+036A warp_char_into_car(int, int)
+036D print_with_2_numbers_big(text, int, int, int, int)
+0372 set_char_wait_state(int, int, int)
+0373 set_camera_behind_player()
+0376 create_random_char(float, float, float) -> int
+0377 set_char_obj_steal_any_car(int)
+037E is_sniper_bullet_in_area(float, float, float, float, float, float) -> yes/no
+0381 set_object_velocity(int, float, float, float)
+0382 set_object_collision(int, int)
+0383 is_icecream_jingle_on(int) -> yes/no
+0384 print_string_in_string_now(text, text, int, int)
+038A is_point_obscured_by_a_mission_entity(float, float, float, float, float, float) -> yes/no
+038B load_all_models_now()
+038C add_to_object_velocity(int, float, float, float)
+0392 set_object_dynamic(int, int)
+0394 play_mission_passed_tune(int)
+0395 clear_area(float, float, float, float, int)
+0396 freeze_onscreen_timer(int)
+039C set_car_watertight(int, int)
+039D add_moving_particle_effect(int, float, float, float, float, float, float, float, int, int, int, int)
+039E set_char_cant_be_dragged_out(int, int)
+039F turn_car_to_face_coord(int, float, float)
+03A1 draw_sphere(float, float, float, float)
+03A2 set_car_status(int, int)
+03A3 is_char_male(int) -> yes/no
+03AA police_radio_message(float, float, float)
+03AB set_car_strong(int, int)
+03AC remove_route(int)
+03AD switch_rubbish(int)
+03AE remove_particle_effects_in_area(float, float, float, float, float, float)
+03AF switch_streaming(int)
+03B0 is_garage_open(int) -> yes/no
+03B1 is_garage_closed(int) -> yes/no
+03B6 swap_nearest_building_model(float, float, float, float, int, int)
+03B7 switch_world_processing(int)
+03B8 remove_all_player_weapons(int)
+03BA clear_area_of_cars(float, float, float, float, float, float)
+03BB set_rotating_garage_door(int)
+03BC add_sphere(float, float, float, float) -> int
+03BD remove_sphere(int)
+03BF set_everyone_ignore_player(int, int)
+03C0 store_car_char_is_in_no_save(int) -> int
+03C1 store_car_player_is_in_no_save(int) -> int
+03C5 create_random_car_for_car_park(float, float, float, float)
+03C7 set_wanted_multiplier(float)
+03C8 set_camera_in_front_of_player()
+03CA does_object_exist(int) -> yes/no
+03CB load_scene(float, float, float)
+03CC add_stuck_car_check(int, float, int)
+03CD remove_stuck_car_check(int)
+03CE is_car_stuck(int) -> yes/no
+03CF load_mission_audio(int, text)
+03D0 has_mission_audio_loaded(int) -> yes/no
+03D1 play_mission_audio(int)
+03D2 has_mission_audio_finished(int) -> yes/no
+03D3 get_closest_car_node_with_heading(float, float, float) -> float, float, float, float
+03D4 has_import_garage_slot_been_filled(int, int) -> yes/no
+03D5 clear_this_print(text)
+03D6 clear_this_big_print(text)
+03D7 set_mission_audio_position(int, float, float, float)
+03D8 activate_save_menu()
+03D9 has_save_game_finished() -> yes/no
+03DA no_special_camera_for_this_garage(int)
+03DC add_blip_for_pickup(int) -> int
+03DE set_ped_density_multiplier(float)
+03DF force_random_ped_type(int)
+03E1 get_collectable1s_collected() -> int
+03E2 set_char_obj_leave_any_car(int)
+03E4 set_text_right_justify(int)
+03E5 print_help(text)
+03E6 clear_help()
+03E7 flash_hud_object(int)
+03EA set_generate_cars_around_camera(int)
+03EB clear_small_prints()
+03ED set_upsidedown_car_not_damaged(int, int)
+03EE can_player_start_mission(int) -> yes/no
+03EF make_player_safe_for_cutscene(int)
+03F0 use_text_commands(int)
+03F1 set_threat_for_ped_type(int, int)
+03F2 clear_threat_for_ped_type(int, int)
+03F3 get_car_colours(int) -> int, int
+03F4 set_all_cars_can_be_damaged(int)
+03F5 set_car_can_be_damaged(int, int)
+03F9 set_chars_chatting(int, int, int)
+03FD set_drunk_input_delay(int, int)
+03FE set_char_money(int, int)
+0400 get_offset_from_object_in_world_coords(int, float, float, float) -> float, float, float
+0401 register_life_saved()
+0402 register_criminal_caught()
+0403 register_ambulance_level(int)
+0404 register_fire_extinguished()
+0405 turn_phone_on(int)
+0407 get_offset_from_car_in_world_coords(int, float, float, float) -> float, float, float
+0408 set_total_number_of_kill_frenzies(int)
+0409 blow_up_rc_buggy()
+040B is_french_game() -> yes/no
+040C is_german_game() -> yes/no
+040D clear_mission_audio(int)
+0411 set_char_use_pednode_seek(int, int)
+0414 set_free_health_care(int, int)
+0417 load_and_launch_mission_internal(int)
+0418 set_object_draw_last(int, int)
+0419 get_ammo_in_player_weapon(int, int) -> int
+041D set_near_clip(float)
+041E set_radio_channel(int, int)
+0423 set_car_traction(int, float)
+0424 are_measurements_in_metres() -> yes/no
+0425 convert_metres_to_feet(float) -> float
+0428 set_car_avoid_level_transitions(int, int)
+042B clear_area_of_chars(float, float, float, float, float, float)
+042C set_total_number_of_missions(int)
+042D convert_metres_to_feet_int(int) -> int
+042E register_fastest_time(int, int)
+042F register_highest_score(int, int)
+0431 is_car_passenger_seat_free(int, int) -> yes/no
+0433 set_char_is_chris_criminal(int, int)
+0434 start_credits()
+0435 stop_credits()
+0436 are_credits_finished() -> yes/no
+0437 create_single_particle(int, float, float, float, float, float, float, float)
+043C set_music_does_fade(int)
+043F play_end_of_game_tune()
+0440 stop_end_of_game_tune()
+0441 get_car_model(int) -> int
+0442 is_player_sitting_in_car(int, int) -> yes/no
+0443 is_player_sitting_in_any_car(int) -> yes/no
+0445 are_any_car_cheats_activated() -> yes/no
+0446 set_char_suffers_critical_hits(int, int)
+0448 is_char_sitting_in_car(int, int) -> yes/no
+0449 is_char_sitting_in_any_car(int) -> yes/no
+044A is_player_on_foot(int) -> yes/no
+044B is_char_on_foot(int) -> yes/no
+044D load_splash_screen(text)
+0450 set_james_car_on_path_to_player(int)
+0451 load_end_of_game_tune()
+0453 set_object_rotation(int, float, float, float)
+0454 get_debug_camera_coordinates() -> float, float, float
+0457 is_player_targetting_char(int, int) -> yes/no
+0459 terminate_all_scripts_with_this_name(text)
+045A display_text_with_number(float, float, text, int)
+045B display_text_with_2_numbers(float, float, text, int, int)
+045C fail_current_mission()
+045F set_all_occupants_of_car_leave_car(int)
+0460 set_interpolation_parameters(float, int)
+0463 get_debug_camera_point_at() -> float, float, float
+0464 attach_char_to_car(int, int, float, float, float, int, float, int)
+0465 detach_char_from_car(int)
+0466 set_car_change_lane(int, int)
+0467 clear_char_last_weapon_damage(int)
+0468 clear_car_last_weapon_damage(int)
+0469 get_random_cop_in_area(float, float, float, float, int, int, int, int, int) -> int
+046B set_char_obj_flee_car(int, int)
+046C get_driver_of_car(int) -> int
+046D get_number_of_followers(int) -> int
+046E give_remote_controlled_model_to_player(int, float, float, float, float, int)
+046F get_current_player_weapon(int) -> int
+0470 get_current_char_weapon(int) -> int
+0471 locate_char_any_means_object_2d(int, int, float, float, int) -> yes/no
+0472 locate_char_on_foot_object_2d(int, int, float, float, int) -> yes/no
+0473 locate_char_in_car_object_2d(int, int, float, float, int) -> yes/no
+0474 locate_char_any_means_object_3d(int, int, float, float, float, int) -> yes/no
+0475 locate_char_on_foot_object_3d(int, int, float, float, float, int) -> yes/no
+0476 locate_char_in_car_object_3d(int, int, float, float, float, int) -> yes/no
+0477 set_car_temp_action(int, int, int)
+047A is_char_on_any_bike(int) -> yes/no
+047E is_player_on_any_bike(int) -> yes/no
+0480 can_char_see_dead_char(int, int) -> yes/no
+0481 set_enter_car_range_multiplier(float)
+0482 set_threat_reaction_range_multiplier(float)
+0483 set_char_cease_attack_timer(int, int)
+0484 get_remote_controlled_car(int) -> int
+0485 is_pc_version() -> yes/no
+0488 is_model_available(int) -> yes/no
+0489 shut_char_up(int, int)
+048A set_enable_rc_detonate(int)
+048B set_car_random_route_seed(int, int)
+048C is_any_pickup_at_coords(float, float, float) -> yes/no
+048F remove_all_char_weapons(int)
+0490 has_player_got_weapon(int, int) -> yes/no
+0493 set_tank_detonate_cars(int, int)
+0494 get_position_of_analogue_sticks(int) -> int, int, int, int
+0495 is_car_on_fire(int) -> yes/no
+0496 is_car_tyre_burst(int, int) -> yes/no
+049C initialise_object_path(int, float) -> int
+049D start_object_on_path(int, int)
+049E set_object_path_speed(int, float)
+049F set_object_path_position(int, float)
+04A1 clear_object_path(int)
+04A2 heli_goto_coords(int, float, float, float, int)
+04A5 get_dead_char_pickup_coords(int) -> float, float, float
+04A6 create_protection_pickup(float, float, float, int, int) -> int
+04A8 is_player_in_any_boat(int) -> yes/no
+04AA is_player_in_any_heli(int) -> yes/no
+04AC is_player_in_any_plane(int) -> yes/no
+04AD is_char_in_water(int) -> yes/no
+04B8 get_char_weapon_in_slot(int, int) -> int, int, int
+04B9 get_closest_straight_road(float, float, float, float, float) -> float, float, float, float, float, float, float
+04BA set_car_forward_speed(int, float)
+04BB set_area_visible(int)
+04BC set_cutscene_anim_to_loop(text)
+04BD mark_car_as_convoy_car(int, int)
+04BE reset_havoc_caused_by_player(int)
+04BF get_havoc_caused_by_player(int) -> int
+04C0 create_script_roadblock(float, float, float, float, float, float)
+04C1 clear_all_script_roadblocks()
+04C2 set_char_obj_walk_to_char(int, int)
+04C4 get_offset_from_char_in_world_coords(int, float, float, float) -> float, float, float
+04C5 has_char_been_photographed(int) -> yes/no
+04C6 set_char_obj_aim_gun_at_char(int, int)
+04C7 switch_security_camera(int)
+04C9 is_player_in_flying_vehicle(int) -> yes/no
+04CE add_short_range_sprite_blip_for_coord(float, float, float, int) -> int
+04CF add_money_spent_on_clothes(int)
+04D0 set_heli_orientation(int, float)
+04D1 clear_heli_orientation(int)
+04D2 plane_goto_coords(int, float, float, float, int)
+04D3 get_nth_closest_car_node(float, float, float, int) -> float, float, float
+04D5 draw_weaponshop_corona(float, float, float, float, int, int, int, int, int)
+04D6 set_enable_rc_detonate_on_contact(int)
+04D7 freeze_char_position(int, int)
+04D8 set_char_drowns_in_water(int, int)
+04D9 set_object_records_collisions(int, int)
+04DA has_object_collided_with_anything(int) -> yes/no
+04DB remove_rc_buggy()
+04DD get_char_armour(int) -> int
+04DF set_heli_stabiliser(int, int)
+04E0 set_car_straight_line_distance(int, int)
+04E1 pop_car_boot(int)
+04E2 shut_player_up(int, int)
+04E3 set_player_mood(int, int, int)
+04E4 request_collision(float, float)
+04E5 locate_object_2d(int, float, float, float, float, int) -> yes/no
+04E6 locate_object_3d(int, float, float, float, float, float, float, int) -> yes/no
+04E7 is_object_in_water(int) -> yes/no
+04E9 is_object_in_area_2d(int, float, float, float, float, int) -> yes/no
+04EA is_object_in_area_3d(int, float, float, float, float, float, float, int) -> yes/no
+04EB set_char_crouch(int, int, int)
+04EC set_zone_civilian_car_info(text, int, int, int, int, int, int, int, int, int, int, int, int)
+04ED request_animation(text)
+04EE has_animation_loaded(text) -> yes/no
+04EF remove_animation(text)
+04F0 is_char_waiting_for_world_collision(int) -> yes/no
+04F1 is_car_waiting_for_world_collision(int) -> yes/no
+04F3 set_char_shuffle_into_drivers_seat(int)
+04F4 attach_char_to_object(int, int, float, float, float, int, float, int)
+04F5 set_char_as_player_friend(int, int, int)
+04F8 add_set_piece(int, float, float, float, float, float, float, float, float, float, float, float, float)
+04F9 set_extra_colours(int, int)
+04FA clear_extra_colours(int)
+04FC get_wheelie_stats(int) -> int, float, int, float, int, float
+04FE burst_car_tyre(int, int)
+04FF is_char_obj_no_obj(int) -> yes/no
+0500 is_player_wearing(int, text) -> yes/no
+0501 set_player_can_do_drive_by(int, int)
+0502 set_char_obj_sprint_to_coord(int, float, float)
+0503 create_swat_rope(float, float, float)
+0506 set_car_model_components(int, int, int)
+0507 switch_lift_camera(int)
+0508 close_all_car_doors(int)
+0509 get_distance_between_coords_2d(float, float, float, float) -> float
+050A get_distance_between_coords_3d(float, float, float, float, float, float) -> float
+050B pop_car_boot_using_physics(int)
+050D is_char_leaving_vehicle_to_die(int) -> yes/no
+050E sort_out_object_collision_with_car(int, int)
+0510 is_char_wander_path_clear(int, float, float, float, float) -> yes/no
+0512 print_help_forever(text)
+0514 set_char_can_be_damaged_by_members_of_gang(int, int, int)
+0517 create_locked_property_pickup(float, float, float, text) -> int
+0518 create_forsale_property_pickup(float, float, float, int, text) -> int
+0519 freeze_car_position(int, int)
+051A has_char_been_damaged_by_char(int, int) -> yes/no
+0522 disable_cutscene_shadows()
+0523 has_glass_been_shattered_nearby(float, float, float) -> yes/no
+0524 attach_cutscene_object_to_bone(int, int, int)
+0525 attach_cutscene_object_to_component(int, int, text)
+0526 set_char_stay_in_car_when_jacked(int, int)
+0528 add_money_spent_on_weapons(int)
+0529 add_money_spent_on_property(int)
+052B set_char_answering_mobile(int, int)
+052C set_player_drunkenness(int, int)
+0531 add_stores_knocked_off(int)
+0533 add_number_of_assassinations(int)
+0534 add_pizzas_delivered(int)
+0536 add_ice_creams_sold(int)
+053C set_char_in_players_group_can_fight(int, int)
+053D clear_char_wait_state(int)
+053E get_random_car_of_type_in_area_no_save(float, float, float, float, int) -> int
+053F set_can_burst_car_tyres(int, int)
+0540 set_player_auto_aim(int, int)
+0541 fire_hunter_gun(int)
+0542 set_property_as_owned(int)
+0543 add_blood_ring_kills(int)
+0544 set_longest_time_in_blood_ring(int)
+0545 remove_everything_for_huge_cutscene()
+0546 is_player_touching_vehicle(int, int) -> yes/no
+0548 check_for_ped_model_around_player(int, float, float, float, int, int) -> yes/no
+0549 clear_char_follow_path(int)
+054A set_char_can_be_shot_in_vehicle(int, int)
+054B attach_cutscene_object_to_vehicle(int, int)
+054C load_mission_text(text)
+054D set_tonights_event(int)
+054E clear_char_last_damage_entity(int)
+0550 freeze_object_position(int, int)
+0551 set_player_has_met_debbie_harry(int)
+0552 set_riot_intensity(int)
+0556 set_up_taxi_shortcut(float, float, float, float, float, float, float, float)
+0557 clear_taxi_shortcut()
+055A add_porn_leaflet_to_rubbish(int)
+055B create_clothes_pickup(float, float, float, int) -> int
+055D make_player_fire_proof(int, int)
+055E increase_player_max_health(int, int)
+055F increase_player_max_armour(int, int)
+0560 create_random_char_as_driver(int) -> int
+0561 create_random_char_as_passenger(int, int) -> int
+0562 set_char_ignore_threats_behind_objects(int, int)
+0563 ensure_player_has_drive_by_weapon(int, int)
+0564 make_heli_come_crashing_down(int)
+0565 add_explosion_no_sound(float, float, float, int)
+0566 set_object_area_visible(int, int)
+0568 set_char_never_targetted(int, int)
+0569 load_uncompressed_anim(text)
+056A was_cutscene_skipped() -> yes/no
+056B set_char_crouch_when_threatened(int, int)
+056C is_char_in_any_police_vehicle(int) -> yes/no
+056D does_char_exist(int) -> yes/no
+0570 add_short_range_sprite_blip_for_contact_point(float, float, float, int) -> int
+0571 is_char_stuck(int) -> yes/no
+0572 set_all_taxis_have_nitro(int)
+0573 set_char_stop_shoot_dont_seek_entity(int, int)
+0574 freeze_car_position_and_dont_load_collision(int, int)
+0578 register_vigilante_level(int)
+0579 clear_all_char_anims(int)
+057A set_maximum_number_of_cars_in_garage(int, int)
+057B wanted_stars_are_flashing() -> yes/no
+057C set_allow_hurricanes(int)
+057D play_announcement(int)
+057E set_player_is_in_stadium(int)
+057F get_bus_fares_collected_by_player(int) -> int
+0580 set_char_obj_buy_ice_cream(int, int) -> int
+0581 display_radar(int)
+0582 register_best_position(int, int)
+0583 is_player_in_info_zone(int, text) -> yes/no
+0584 clear_char_ice_cream_purchase(int)
+0585 is_in_car_fire_button_pressed() -> yes/no
+0586 has_char_attempted_attractor(int) -> yes/no
+0587 set_load_collision_for_car_flag(int, int)
+0588 set_load_collision_for_char_flag(int, int)
+058A add_big_gun_flash(float, float, float, float, float, float)
+058B has_char_bought_ice_cream(int) -> yes/no
+058C get_progress_percentage() -> float
+058D set_shortcut_pickup_point(float, float, float, float)
+058E set_shortcut_dropoff_point_for_mission(float, float, float, float)
+058F get_random_ice_cream_customer_in_area(float, float, float, float, int, int, int) -> int
+0591 unlock_all_car_doors_in_area(float, float, float, float)
+0592 set_gang_attack_player_with_cops(int, int)
+0593 set_char_frightened_in_jacked_car(int, int)
+0594 set_vehicle_to_fade_in(int, int)
+0595 register_oddjob_mission_passed()
+0596 is_player_in_shortcut_taxi(int) -> yes/no
+0597 is_char_ducking(int) -> yes/no
+0598 create_dust_effect_for_cutscene_heli(int, float, int)
+0599 register_fire_level(int)
