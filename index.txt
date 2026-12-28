@@ -34,6 +34,13 @@ author = Bizzero
 about = A side job: L2 + R2 + left starts it. Three parcels, each to another street, against the clock.
 file = 2151b3da9f9995058ea9b540890238820087cf3019ad15512f912db177e9f5c4 1630 main.lua
 file = 7f70123d13902828ffbe24bfb2a68c16dbd9a619e7abdf57cbf82bddda0aa7d0 153 mod.ini
+[sixty-fps]
+name = 60 fps
+version = 1.0
+author = Bizzero
+about = Up to 60 new pictures a second instead of 30. Needs a fast machine; the game's speed stays the same.
+file = 1fd2ec3c2c92771c2d92e9d27f0220f8227c80b8d99a2924dda1e89847f29a71 338 main.lua
+file = f1220dabeced1a02b2f1aa293690b6317d822190d7d538ae2a6485501b923660 154 mod.ini
 [speedometer]
 name = Speedometer
 version = 1.0

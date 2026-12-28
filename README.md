@@ -16,6 +16,7 @@ A mod is a small folder of text: Lua that runs the game's own script commands, a
 | [bodyguard](mods/bodyguard) | L2 + R2 + down calls somebody who defends you |
 | [parcel-run](mods/parcel-run) | L2 + R2 + left starts a side job: three parcels against the clock |
 | [speedometer](mods/speedometer) | The speed of what you drive |
+| [sixty-fps](mods/sixty-fps) | Up to 60 new pictures a second instead of 30, as many as the machine can make. The game's speed stays the same. |
 | [fast-infernus](mods/fast-infernus) | A faster Infernus with a name of its own: changed data, no script |
 | [coordinates](mods/coordinates) | Where you are, for people who make mods |
 
